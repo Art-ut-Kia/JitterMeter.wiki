@@ -53,3 +53,12 @@ The following oscilloscope snapshots depict the effect of the clamping diodes as
 It can be also noticed that the signal at the arduino input is slightly higher than 5V when high, and a little bit negative during the low state phases. This corresponds to the saturation voltage of the clamping diodes.
 
 ## Detailed design (SW)
+
+Beside the initialization phase (setup) where the serial link is opened and where the IO pins are properly configured, all the stuff lays into the ISR (Interrupt Service Routine) associated to the rising edge on input #2 event.
+This ISR is only made of one instruction:
+
+    Serial.println((unsigned long int)micros(), HEX);
+
+It can be noticed that the loop() function also contains some lines of code. These are dedicated to the generation of a self-test signal on pin #13.
+
+## Validation tests of the Jitter-Meter
