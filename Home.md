@@ -1,3 +1,5 @@
 # Welcome to the JitterMeter wiki!
 
-![arduino wiring](https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/ArduinoWiring.png)
+<p align="center">
+<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/JitterMeterWiring.png width=500>
+</p>
