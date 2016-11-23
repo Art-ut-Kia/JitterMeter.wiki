@@ -43,7 +43,10 @@ This is achieved by inserting a 22kΩ resistor in the signal path...:
 <img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/JitterMeterWiring.png width=500>
 </p>
 
-The clamping diodes inside the arduino makes the rest of the job. The following oscilloscope snapshots depicts the effect of the clamping diodes associated with the series resistor. The left picture corresponds to the RS232 TX signal at the output of the computer. The right one is the input #2 of the arduino. The vertical scales are the same. It can be noticed that the RS232 voltage swing is only of ±7V rather than ±12V expected from RS232 standard. This is due to the USB<=>RS232 device that was used to perform the test. In these devices, only a +5V power supply is available. A simple capacitor voltage doubler is operated where a tripler would be required to reach ±12V. But ±7V is enough to comply with the standard:
+The clamping diodes inside the arduino make the rest of the job. The following oscilloscope snapshots depicts the effect of the clamping diodes associated with the series resistor. The left picture corresponds to the RS232 TX signal at the output of the computer. The right one is the input #2 of the arduino. The vertical scales are the same. It can be noticed that the RS232 voltage swing is only of ±7V rather than ±12V expected from RS232 standard. This is due to the USB<=>RS232 device that was used to perform the test. In these devices, only a +5V power supply is available. A simple capacitor voltage doubler is operated where a tripler would be required to reach ±12V. But ±7V is enough to comply with the standard:
 <p align="center">
-<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/Oscilloscope.png>
+<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/Oscilloscope.png width=1200>
 </p>
+It can be also noticed that the signal at the arduino input is slightly higher than 5V in its high state phases, and a little bit negative during the low state phases. This corresponds to the saturation voltage of the clamping diodes.
+
+## Detailed design (SW)
