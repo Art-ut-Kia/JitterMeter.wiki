@@ -6,7 +6,7 @@ This project was initiated to assess the frequency accuracy of a test bench:
 - A CPU is updating a simulation model of a plant.
 - IO boards are transmitting the state vector of the plant to various control computers under tests.
 
-The CPU is running an OS that is not of hard real-time type. This OS globally does the job however, except for short and exceptional situations where some cycles (or OS ticks) may be delayed, or even lost.
+The CPU is running an OS that is not of hard real-time type. However this OS meets roughly the requirements, except for some short and exceptional situations where some cycles (or OS ticks) may be delayed, or even lost.
 The purpose was therefore to deploy a tool able to monitor the jitter affecting the OS ticks.
 When a real time issue is detected in the test results, the monitoring tool is first checked to decide whether the root cause is the test bench jitter, or located in the design of the system under tests.
 
