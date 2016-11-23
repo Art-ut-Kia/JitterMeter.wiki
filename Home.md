@@ -25,8 +25,11 @@ The NULL character is made of:
 - 8 bits at zero also
 - 1 stop bit at one
 The RS232 line then turns back to its space state.
-This globally results in a pulse with a 9-bit duration:
+This globally results in a 9-bit pulse width:
 
+<p align="center">
+<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/Rs232pulses.png>
+</p>
 
 <p align="center">
 <img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/JitterMeterWiring.png width=500>
