@@ -12,6 +12,22 @@ When a real time issue is detected in the test results, the monitoring tool is f
 
 ## General principles of the JitterMeter
 
+The following picture depicts the time organisation of the simulation:
+<p align="center">
+<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/OsTicks.png>
+</p>
+On each OS tick, the bench CPU starts to update the plant model. When the model is ready, the results (i.e. the plant state vector componants) are transmitted by the IO boards.
+
+The goal of the Jitter-Meter is to assess the fluctuations affecting the OS ticks period (aka jitter).
+In this purpose, the bench software is instrumented by adding the transmission of an RS232 NULL character at the very begining of each cycle.
+The NULL character is made of:
+- 1 start bit at zero; and
+- 8 bits at zero also
+- 1 stop bit at one
+The RS232 line then turns back to its space state.
+This globally results in a pulse with a 9-bit duration:
+
+
 <p align="center">
 <img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/JitterMeterWiring.png width=500>
 </p>
