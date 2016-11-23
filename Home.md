@@ -6,7 +6,7 @@ This project was initiated to assess the frequency accuracy of a test bench:
 - A CPU is updating a simulation model of a plant.
 - IO boards are transmitting the state vector of the plant to various control computers under tests.
 
-The CPU is running an OS that is not of an hard real time type. This OS globally does the job anyway, except during short and exceptional situations where some cycles (or OS ticks) may be delayed, or even lost.
+The CPU is running an OS that is not of "hard real time" type. This OS globally does the job anyway, except during short and exceptional situations where some cycles (or OS ticks) may be delayed, or even lost.
 The purpose was therefore to deploy a tool able to monitor the jitter affecting the OS ticks.
 When a real time issue is detected in the test results, the monitoring tool is first checked to decide whether the root cause is the test bench jitter or in the design of the system under tests.
 
@@ -31,6 +31,19 @@ This globally results in a 9-bit pulse width:
 <img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/Rs232pulses.png>
 </p>
 
+The rising edges of this signals are a materialization of the CPU ticks. The Jitter-Meter associates a time tag to each rising edge and delivers the successive time tags over a COM port to a PC.
+The time tags are issued from the arduino timer (LSB of 1 µs, resolution of 4µs, 32-bit word width)
+
+## Detailed design (HW)
+The input #2 of the arduino is used, since it is able to trigger an interrupt.
+The sole issue is to adapt the electrical levels from ±12V (RS232 levels) to the Arduino levels (5V/0V).
+This is achieved by inserting a 22kΩ resistor in the signal path...:
+
 <p align="center">
 <img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/JitterMeterWiring.png width=500>
+</p>
+
+The clamping diodes inside the arduino makes the rest of the job. The following oscilloscope snapshots depicts the effect of the clamping diodes associated with the series resistor. The left picture corresponds to the RS232 TX signal at the output of the computer. The right one is the input #2 of the arduino. The vertical scales are the same. It can be noticed that the RS232 voltage swing is only of ±7V rather than ±12V expected from RS232 standard. This is due to the USB<=>RS232 device that was used to perform the test. In these devices, only a +5V power supply is available. A simple capacitor voltage doubler is operated where a tripler would be required to reach ±12V. But ±7V is enough to comply with the standard:
+<p align="center">
+<img src=https://raw.githubusercontent.com/Art-ut-Kia/JitterMeter/master/WikiIllustrations/Oscilloscope.png>
 </p>
