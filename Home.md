@@ -62,3 +62,5 @@ This ISR is only made of one instruction:
 It can be noticed that the loop() function also contains some lines of code. These are dedicated to the generation of a self-test signal on pin #13.
 
 ## Validation tests of the Jitter-Meter
+
+See "Testing" page of this wiki
