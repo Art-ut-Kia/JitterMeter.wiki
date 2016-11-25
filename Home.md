@@ -2,7 +2,7 @@
 
 ## Motivation
 
-This project was initiated to assess the frequency accuracy of a test bench:
+This project was initiated to assess the frequency accuracy of a test bench. General principles of the test bench:
 - A CPU is updating a simulation model of a plant.
 - IO boards are transmitting the state vector of the plant to various control computers under tests.
 
