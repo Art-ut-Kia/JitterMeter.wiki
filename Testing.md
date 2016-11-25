@@ -2,7 +2,7 @@ Two kinds of tests were performed: self-test and tick generations by a PC runnin
 
 ## Self-test
 
- The 1st one only requires that pin D13 would be connected to pin D2, and to load the version of the sketch with the following statement activated…:
+ The 1st one only requires that pin D13 would be connected to pin D2, and that the version of the sketch with the following statement activated…:
 
 <code> #define selfTest </code>
 
@@ -28,4 +28,4 @@ The following plot depicts the fluctuations of the Windows timer period. It was 
 
 It can be noticed that there is some kind of symmetry in the dot cloud. Zooming reveals that when a period is longer than expected, the next cycle is shorten of the same amount so that the average value is accurate. The peak jitter exceeds 2 ms however.
 
-The conclusion is that the Windows timers are not very accurate (but that fact is wellknown by everybody) and – most than all – that the Jitter-Meter works well.
+The conclusion is that the Windows timers are not very accurate (but that fact is allready wellknown by everybody) and – most than all – that the Jitter-Meter works well.
